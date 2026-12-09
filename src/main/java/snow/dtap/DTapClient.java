@@ -35,7 +35,10 @@ public class DTapClient implements ClientModInitializer {
     public void onInitializeClient() {
         toggleKey = KeyBindingHelper.registerKeyBinding(
                 new KeyBinding("key.snowdtap.toggle", GLFW.GLFW_KEY_J, KeyBinding.Category.MISC));
+        AnchorHelper.toggleKey = KeyBindingHelper.registerKeyBinding(
+                new KeyBinding("key.snowdtap.anchor", GLFW.GLFW_KEY_K, KeyBinding.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(DTapClient::tick);
+        ClientTickEvents.END_CLIENT_TICK.register(AnchorHelper::tick);
     }
 
     /** Wird vom Mixin aufgerufen, sobald Obsidian platziert wurde. */
